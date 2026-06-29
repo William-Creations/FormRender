@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Form</title>
+
+<style>
+    *{
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#ffffff;
+        margin:40px;
+    }
+
+    form{
+        width:1050px;
+        margin:auto;
+    }
+
+    fieldset{
+        border:1px solid #bfbfbf;
+        border-radius:5px;
+        margin-bottom:15px;
+        padding:15px;
+    }
+
+    legend{
+        font-size:18px;
+        padding:0 8px;
+    }
+
+    .row{
+        display:flex;
+        align-items:flex-start;
+        margin-bottom:12px;
+    }
+
+    .row label{
+        width:200px;
+        font-size:18px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    select{
+        width:250px;
+        height:34px;
+        font-size:18px;
+        padding:5px;
+    }
+
+    textarea{
+        width:820px;
+        height:130px;
+        resize:none;
+        font-size:18px;
+        padding:8px;
+    }
+
+    .checkbox-group label,
+    .radio-group label{
+        width:auto;
+        margin-right:15px;
+        font-size:18px;
+    }
+
+    .submit{
+        text-align:right;
+    }
+
+    input[type=submit]{
+        background:blue;
+        color:white;
+        border:none;
+        border-radius:6px;
+        padding:12px 22px;
+        font-size:22px;
+        cursor:pointer;
+    }
+
+    input[type=submit]:hover{
+        background:darkblue;
+    }
+</style>
+
+</head>
+
+<body>
+
+<form action="https://teach-backend-fawn.vercel.app/api/product"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <fieldset>
+        <legend>General Info</legend>
+
+        <div class="row">
+            <label>Item Name</label>
+            <input
+                type="text"
+                name="itemName"
+                value="Wireless Mouse"
+                required>
+        </div>
+
+        <div class="row">
+            <label>Description</label>
+            <textarea
+                name="itemDescription"
+                required>A wireless ergonomic mouse with Bluetooth connectivity.</textarea>
+        </div>
+
+        <div class="row">
+            <label>Category</label>
+
+            <select name="category">
+                <option>notSpecified</option>
+                <option>consumption</option>
+                <option>household</option>
+                <option selected>electronic</option>
+                <option>gadget</option>
+            </select>
+        </div>
+
+    </fieldset>
+
+    <fieldset>
+        <legend>Misc.</legend>
+
+        <div class="row">
+            <label>Inventory Amount</label>
+            <input
+                type="number"
+                name="inventoryAmount"
+                value="50">
+        </div>
+
+        <div class="row">
+            <label>List Price</label>
+            <input
+                type="number"
+                name="listPrice"
+                value="799">
+        </div>
+
+        <div class="row">
+            <label>Available Stores</label>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           name="availableStore[]"
+                           value="Bangkok"
+                           checked>
+                    Bangkok
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           name="availableStore[]"
+                           value="Pattaya">
+                    Pattaya
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           name="availableStore[]"
+                           value="Phuket"
+                           checked>
+                    Phuket
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Status</label>
+
+            <div class="radio-group">
+                <label>
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Active"
+                        checked>
+                    Active
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Inactive">
+                    Inactive
+                </label>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <fieldset>
+        <legend>Staff</legend>
+
+        <div class="row">
+            <label>Staff Email</label>
+
+
+            <input
+                type="email"
+                name="WaiYanMin"
+                value="u6712070@au.edu"
+                required>
+        </div>
+
+    </fieldset>
+
+    <div class="submit">
+        <input type="submit" value="Submit Form">
+    </div>
+
+</form>
+
+</body>
+</html>
